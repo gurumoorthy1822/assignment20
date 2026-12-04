@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>task 20</title>
+</head>
+<body>
+    <script>
+        
+        console.log("------task 1-------")
+        setTimeout(() =>{
+            console.log("Hello world");
+        }, 3000);
+    
+        console.log("------task 2------")
+        setTimeout(() =>{
+            console.log(5);
+        },1000);
+        setTimeout(() =>{
+            console.log(4);
+        },2000);
+        setTimeout(() =>{
+            console.log(3);
+        },3000);
+        setTimeout(() =>{
+            console.log(2);
+        },4000);
+        setTimeout(() =>{
+            console.log(1);
+        },5000);
+
+        console.log("-----task 3-----")
+
+        function logo(){
+            console.log("Loading")
+            setTimeout(()=>
+        console.log("Loaded"),2000);
+        }
+        logo();
+
+        console.log("------task 4------")
+
+        for(let i=1;i<=3;i++){
+            setTimeout(()=>{
+        console.log(i)
+        },i* 1000);
+        }
+
+        console.log("-----task 5-----")
+
+        const timer = setTimeout(() => {
+        console.log("Hello World");
+        }, 3000);
+        clearTimeout(timer);
+        console.log("Timer canceled!");
+
+
+
+
+/*
+        console.log("-----task 6-----")
+         setInterval(()=>{
+            console.log("Hello")
+         },1000);
+
+         console.log("-----task 7-----")
+         const clockInterval = setInterval(() => {
+         const now = new Date();
+         console.log(now.toLocaleTimeString());
+         }, 1000);
+         clockInterval();
+*/
+         console.log("-----task 8-----")
+         let count = 0;
+         const intervalId = setInterval(() => {
+         console.log(count);
+         if (count === 5) {
+         clearInterval(intervalId);
+         console.log("Done!");
+         }
+         count++;
+        }, 1000);
+
+        console.log("-----task 9-----")
+
+         let count1 = 0;
+         const counterInterval = setInterval(() => {
+         count1++;
+         console.log(count1);
+         if (count1 === 10) {
+         clearInterval(counterInterval);
+         console.log("Counter reached 10 and stopped!");
+        }
+        }, 1000);
+
+        console.log("----task 10----")
+
+        const intervalId1 = setInterval(() => {
+        console.log("Running...");
+        }, 1000);
+        setTimeout(() => {
+        clearInterval(intervalId1);
+        console.log("Interval stopped after 5 seconds!");
+        }, 5000);
+
+        console.log("-----task 11------")
+
+        function calculate(a, b, callback) {
+        return callback(a, b);
+        }
+        const add = (x, y) => x + y;
+        console.log(calculate(10, 5, add));
+
+        console.log("-----task 12-----")
+        function greetr(name,callback1){
+            callback1(name);
+        }
+        const Welcome =(userName)=>{
+            console.log(`Welcome,${userName}!`);
+        };
+        greetr("Guru",Welcome);
+
+        console.log("----task 13----")
+        function Array(arr,callback){
+            const result =[];
+            for(let i=0;i<arr.length;i++){
+                result.push(callback(arr[i]));
+            }
+            return result;
+        }
+        const double =(num) => num *2;
+        console.log(Array([1,2,3,4],double));
+
+        console.log("----task 14----")
+
+        function Number(arr,callback2){
+            for(let i=0;i<arr.length;i++){
+                if (callback2(arr[i])) {
+                    return arr[i];
+                }
+            }
+            return undefind;
+        }
+        const isEven =(num) =>num % 2 === 0;
+        console.log(Number([3,7,10,15,22],isEven));
+
+        console.log("----task 15----")
+
+        function removeNegative(arr, callback3) {
+         const result = [];
+         for (let i = 0; i < arr.length; i++) {
+         if (callback3(arr[i])) {
+         result.push(arr[i]);
+         }
+         }
+         return result;
+         }
+         const isNonNegative = (num) => num >= 0;
+         console.log(removeNegative([-5, 12, -1, 0, 8, -9], isNonNegative)); 
+ </script>
+</body>
+</html>
